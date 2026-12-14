@@ -1,24 +1,468 @@
-h1 {
-    color:#428b67 ;
-    font-size: 23px;
-    font-family:Verdana,sans-serif;
+/* =========================================================
+   Portfolio Younes WARDAOUI - BTS SIO
+   Thème noir quadrillé, accent jaune ambre
+   ========================================================= */
+
+/* ===== Variables ===== */
+:root {
+  color-scheme: dark;
+
+  /* Couleurs */
+  /* Version bleue : --fond #1a3fa6, --fond-bord #0f2a78,
+     --carte rgba(12, 36, 110, 0.55), --texte-doux #dbe5ff */
+  --fond: #0a0a0a;
+  --fond-bord: #000000;
+  --grille-fine: rgba(255, 255, 255, 0.045);
+  --grille-large: rgba(255, 255, 255, 0.1);
+  --carte: rgba(22, 22, 22, 0.7);
+  --accent: #ffd166;
+  --accent-survol: #e6e6e6;
+  --accent-clair: #ffd166;
+  --accent-doux: rgba(255, 255, 255, 0.1);
+  --texte: #ffffff;
+  --texte-doux: #d4d4d4;
+  --texte-faible: #8a8a8a;
+  --bordure: rgba(255, 255, 255, 0.14);
+  --bordure-forte: rgba(255, 255, 255, 0.32);
+  --ombre: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  /* Typographie */
+  --police: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Espacements */
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 16px;
+  --espace-4: 24px;
+  --espace-5: 32px;
+  --espace-6: 48px;
+  --espace-7: 64px;
+  --espace-8: 96px;
+
+  /* Formes et animations */
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --transition: 0.2s ease;
+  --largeur-contenu: 760px;
 }
-td {
-    background-color: rgb(255, 104, 114);
-} 
-.gauche {
-    background-color: #76f08a;
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-.annee {
-    color:#801fff;
-    font-size: 23px;
-  }
- #menu {
-    color:#1f4e79;
-    font-weight:bold;
-    front-size: 23px;
- }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--texte);
+  background-color: var(--fond);
+  /* Quadrillage façon plan : petites cases de 24px, grandes de 120px,
+     et un léger assombrissement sur les bords */
+  background-image:
+    radial-gradient(ellipse at center, transparent 40%, var(--fond-bord) 100%),
+    linear-gradient(var(--grille-large) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grille-large) 1px, transparent 1px),
+    linear-gradient(var(--grille-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grille-fine) 1px, transparent 1px);
+  background-size: 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #ffffff;
+  color: var(--fond);
+}
 
 a {
-    color:#dc006a;
- }
+  color: var(--accent-clair);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 209, 102, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+a:hover {
+  color: var(--texte);
+  text-decoration-color: var(--texte);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== Barre de navigation ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(10, 10, 10, 0.75);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+header nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--espace-3) var(--espace-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+/* Nom affiché à gauche du menu */
+header nav::before {
+  content: "Younes Wardaoui";
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+header .menu {
+  display: flex;
+  list-style: none;
+  gap: var(--espace-1);
+  padding: 0;
+  margin: 0;
+}
+
+header .menu a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: var(--rayon-petit);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte-doux);
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+header .menu a:hover {
+  background-color: var(--accent-doux);
+  color: var(--texte);
+}
+
+/* ===== Contenu ===== */
+main {
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+  padding: var(--espace-8) var(--espace-4) var(--espace-7);
+  animation: apparition 0.4s ease-out;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+h1,
+h2,
+h3 {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(36px, 5.5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--espace-6);
+}
+
+/* Petit trait bleu sous le titre de page */
+h1::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: var(--espace-4);
+  border-radius: 3px;
+  background-color: var(--accent);
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: var(--espace-6) 0 var(--espace-3);
+}
+
+h3 {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--accent-clair);
+  margin: var(--espace-5) 0 var(--espace-2);
+}
+
+p,
+ul {
+  color: var(--texte-doux);
+  margin: 0 0 var(--espace-3);
+}
+
+strong {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+em {
+  color: var(--texte);
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: var(--espace-2);
+  padding-left: var(--espace-1);
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+/* ===== Cartes (sections) ===== */
+section {
+  padding: var(--espace-5);
+  margin-bottom: var(--espace-4);
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: border-color var(--transition);
+}
+
+section:hover {
+  border-color: var(--bordure-forte);
+}
+
+section h2:first-child,
+section h3:first-child {
+  margin-top: 0;
+}
+
+section > :last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Bouton (téléchargement du CV) ===== */
+a[href$=".pdf"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  padding: 10px 20px;
+  border-radius: var(--rayon-petit);
+  background-color: #ffffff;
+  color: var(--fond);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+a[href$=".pdf"]::after {
+  content: "↓";
+}
+
+a[href$=".pdf"]:hover {
+  background-color: var(--accent-survol);
+  color: var(--fond);
+  transform: translateY(-1px);
+}
+
+/* ===== Images ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--rayon-petit);
+}
+
+.section-cv {
+  text-align: center;
+}
+
+.cv {
+  display: block;
+  width: 480px;
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  margin: 0 auto var(--espace-3);
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cv:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+  width: 120px;
+}
+
+section > img {
+  display: block;
+  margin-bottom: var(--espace-3);
+}
+
+/* ===== Tableaux ===== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: var(--espace-6);
+  font-size: 15px;
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-doux);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+td {
+  color: var(--texte-doux);
+}
+
+/* ===== LinkedIn ===== */
+.linkedin {
+  display: inline-block;
+  border-radius: var(--rayon-petit);
+}
+
+.linkedin svg {
+  display: block;
+  transition: transform var(--transition);
+}
+
+.linkedin:hover svg {
+  transform: translateY(-2px);
+}
+
+/* ===== Pied de page ===== */
+footer {
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  padding: var(--espace-5) var(--espace-4);
+  font-size: 13px;
+  color: var(--texte-faible);
+}
+
+footer p {
+  color: inherit;
+  margin: 0;
+}
+
+/* ===== Tablette ===== */
+@media (max-width: 900px) {
+  main {
+    padding-top: var(--espace-7);
+  }
+}
+
+/* ===== Téléphone ===== */
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  header nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-2);
+    padding: var(--espace-3);
+  }
+
+  header .menu {
+    width: 100%;
+    overflow-x: auto;
+    margin-left: -12px;
+    scrollbar-width: none;
+  }
+
+  header .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .menu a {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: var(--espace-6) var(--espace-3);
+  }
+
+  h1 {
+    margin-bottom: var(--espace-5);
+  }
+
+  section {
+    padding: var(--espace-4);
+  }
+
+  .cv {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Tableaux défilables horizontalement */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ===== Accessibilité : moins d'animations ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
